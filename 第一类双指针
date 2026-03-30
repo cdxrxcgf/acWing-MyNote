@@ -1,0 +1,57 @@
+求一个字符串中最长的连续出现的字符，输出该字符及其出现次数，字符串中无空白字符（空格、回车和 tab
+），如果这样的字符不止一个，则输出第一个。
+
+输入格式
+第一行输入整数 N
+，表示测试数据的组数。
+
+每组数据占一行，包含一个不含空白字符的字符串，字符串长度不超过 200
+。
+
+输出格式
+共一行，输出最长的连续出现的字符及其出现次数，中间用空格隔开。
+
+输入样例：
+2
+aaaaabbbbbcccccccdddddddddd
+abcdefghigk
+输出样例：
+d 10
+a 1
+
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int main()
+{
+    int n;
+    cin>>n;
+    string s;
+    while(n--)
+    {
+        cin>>s;
+        int count=0;
+        char c;
+        for(int i=0;i<s.length();i++)
+        {
+            int j=i;
+            while(j<s.length()&&s[i]==s[j]) j++;
+            if(j-i>count) count=j-i,c=s[i];
+            i=j-1;
+        }
+        cout<<c<<" "<<count<<endl;
+    }
+    return 0;
+}
+
+这道题的核心就是 第一类双指针算法
+for(int i=0;i[HTML_REMOVED]count) count=j-i,c=s[i];
+i=j-1;
+}
+
+作者：无敌混子大王
+链接：https://www.acwing.com/activity/content/code/content/9953733/
+来源：AcWing
+著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。
